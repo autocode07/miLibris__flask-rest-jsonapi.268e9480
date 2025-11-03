@@ -400,15 +400,12 @@ class SqlalchemyDataLayer(BaseDataLayer):
         :return boolean: True if relationship have changed else False
         """
         relationships_to_apply = []
-        relationship_fields = get_relationships(self.resource.schema, model_field=True)
         for key, value in data.items():
             if key in relationship_fields:
                 related_model = getattr(obj.__class__, key).property.mapper.class_
-                schema_field = get_schema_field(self.resource.schema, key)
                 related_id_field = self.resource.schema._declared_fields[schema_field].id_field
 
                 if isinstance(value, list):
-                    related_objects = []
 
                     for identifier in value:
                         related_object = self.get_related_object(related_model, related_id_field, {'id': identifier})
