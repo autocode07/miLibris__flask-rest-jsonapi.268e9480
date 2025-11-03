@@ -92,6 +92,7 @@ class Node(object):
             raise InvalidFilters("Can't find op of a filter")
 
     @property
+    @property
     def column(self):
         """Get the column object
 
@@ -99,14 +100,8 @@ class Node(object):
         :param str field: the field
         :return InstrumentedAttribute: the column to filter on
         """
-        field = self.name
-
-        model_field = get_model_field(self.schema, field)
-
-        try:
-            return getattr(self.model, model_field)
-        except AttributeError:
-            raise InvalidFilters("{} has no attribute {}".format(self.model.__name__, model_field))
+        field_name = get_model_field(self.schema, self.name)
+        return getattr(self.model, field_name)
 
     @property
     def operator(self):
