@@ -350,7 +350,7 @@ class ResourceDetail(with_metaclass(ResourceMeta, Resource)):
         self._data_layer.delete_object(obj, kwargs)
 
 
-class ResourceRelationship(with_metaclass(ResourceMeta, Resource)):
+class ResourceRelationship():
     """Base class of a resource relationship manager"""
 
     @check_method_requirements
