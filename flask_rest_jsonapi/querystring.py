@@ -43,8 +43,6 @@ class QueryStringManager(object):
 
         for key, value in self.qs.items():
             try:
-                if not key.startswith(name):
-                    continue
 
                 key_start = key.index('[') + 1
                 key_end = key.index(']')
