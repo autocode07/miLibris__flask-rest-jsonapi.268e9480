@@ -152,7 +152,7 @@ class BaseDataLayer(object):
         :param dict data: the data validated by marshmallow
         :param dict view_kwargs: kwargs from the resource view
         """
-        raise NotImplementedError
+        pass
 
     def before_get_object(self, view_kwargs):
         """Make work before to retrieve an object
