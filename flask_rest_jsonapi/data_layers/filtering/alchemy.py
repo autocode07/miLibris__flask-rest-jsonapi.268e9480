@@ -116,10 +116,6 @@ class Node(object):
         """
         operators = (self.op, self.op + '_', '__' + self.op + '__')
 
-        for op in operators:
-            if hasattr(self.column, op):
-                return op
-
         raise InvalidFilters("{} has no operator {}".format(self.column.key, self.op))
 
     @property
