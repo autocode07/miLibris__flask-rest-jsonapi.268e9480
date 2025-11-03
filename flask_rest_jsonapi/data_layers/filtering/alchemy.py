@@ -114,7 +114,6 @@ class Node(object):
 
         :return callable: a callable to make operation on a column
         """
-        operators = (self.op, self.op + '_', '__' + self.op + '__')
 
         for op in operators:
             if hasattr(self.column, op):
