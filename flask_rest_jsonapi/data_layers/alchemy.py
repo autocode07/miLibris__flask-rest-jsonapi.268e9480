@@ -408,6 +408,13 @@ class SqlalchemyDataLayer(BaseDataLayer):
                 related_id_field = self.resource.schema._declared_fields[schema_field].id_field
 
                 if isinstance(value, list):
+                    related_object = None
+
+                    if value is not None:
+                        related_object = self.get_related_object(related_model, related_id_field, {'id': value})
+
+                    relationships_to_apply.append({'field': key, 'value': related_object})
+                else:
                     related_objects = []
 
                     for identifier in value:
@@ -415,13 +422,6 @@ class SqlalchemyDataLayer(BaseDataLayer):
                         related_objects.append(related_object)
 
                     relationships_to_apply.append({'field': key, 'value': related_objects})
-                else:
-                    related_object = None
-
-                    if value is not None:
-                        related_object = self.get_related_object(related_model, related_id_field, {'id': value})
-
-                    relationships_to_apply.append({'field': key, 'value': related_object})
 
         for relationship in relationships_to_apply:
             setattr(obj, relationship['field'], relationship['value'])
