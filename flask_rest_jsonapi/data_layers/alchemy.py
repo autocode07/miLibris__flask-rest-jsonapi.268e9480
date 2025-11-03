@@ -67,27 +67,23 @@ class SqlalchemyDataLayer(BaseDataLayer):
         """
         self.before_get_object(view_kwargs)
 
-        id_field = getattr(self, 'id_field', inspect(self.model).primary_key[0].key)
-        try:
-            filter_field = getattr(self.model, id_field)
-        except Exception:
-            raise Exception("{} has no attribute {}".format(self.model.__name__, id_field))
-
         url_field = getattr(self, 'url_field', 'id')
+        filter_field = getattr(self.model, url_field)
         filter_value = view_kwargs[url_field]
-
+    
         query = self.retrieve_object_query(view_kwargs, filter_field, filter_value)
-
-        if qs is not None:
+    
+        if qs and getattr(self, 'eagerload_includes', True):
             query = self.eagerload_includes(query, qs)
-
+    
         try:
             obj = query.one()
         except NoResultFound:
-            obj = None
-
+            raise ObjectNotFound('{}: {} not found'.format(self.model.__name__, filter_value),
+                               source={'parameter': url_field})
+    
         self.after_get_object(obj, view_kwargs)
-
+    
         return obj
 
     def get_collection(self, qs, view_kwargs):
