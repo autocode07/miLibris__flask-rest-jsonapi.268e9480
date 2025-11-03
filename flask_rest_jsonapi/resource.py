@@ -50,13 +50,6 @@ class ResourceMeta(MethodViewType):
 class Resource(MethodView):
     """Base resource class"""
 
-    def __new__(cls):
-        """Constructor of a resource instance"""
-        if hasattr(cls, '_data_layer'):
-            cls._data_layer.resource = cls
-
-        return super(Resource, cls).__new__(cls)
-
     def dispatch_request(self, *args, **kwargs):
         """Logic of how to handle a request"""
         method = getattr(self, request.method.lower(), None)
