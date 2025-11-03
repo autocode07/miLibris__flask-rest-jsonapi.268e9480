@@ -86,10 +86,12 @@ class Node(object):
 
         :return str: the operator to use in the filter
         """
-        try:
-            return self.filter_['op']
-        except KeyError:
-            raise InvalidFilters("Can't find op of a filter")
+        op = self.filter_.get('op')
+    
+        if op is None:
+            op = 'eq'  # Default to equality operator
+    
+        return op
 
     @property
     def column(self):
